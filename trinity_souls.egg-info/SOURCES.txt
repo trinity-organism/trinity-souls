@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+souls/__init__.py
+souls/cli.py
+souls/cowork.py
+souls/gates.py
+tests/test_gates.py
+trinity_souls.egg-info/PKG-INFO
+trinity_souls.egg-info/SOURCES.txt
+trinity_souls.egg-info/dependency_links.txt
+trinity_souls.egg-info/entry_points.txt
+trinity_souls.egg-info/top_level.txt

@@ -1,0 +1,2 @@
+[console_scripts]
+souls = souls.cli:main
