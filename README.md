@@ -34,6 +34,10 @@ Zero dependencies. Python ≥ 3.9.
 souls check profiles/            # prints matrix + worst pair + verdict
 souls check profiles/ --json     # CI-friendly
 
+# Hermes layout is supported: <dir>/<profile>/SOUL.md
+# (a folder of SOUL.md files used to collapse into one key named SOUL)
+souls check ~/.hermes/profiles
+
 # 2. Write souls by negation, not costume
 souls deny "never offer menus, hold the flank" "never preach, keep the silence"
 # -> {"verdict": "emergence"}  (distinct negations, interval held)

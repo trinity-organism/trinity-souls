@@ -9,16 +9,34 @@ from . import gates
 from . import cowork
 
 
+def _profile_key(path: Path) -> str:
+    """Name the soul after the profile, not the filename.
+
+    Hermes stores every identity as ``<profile>/SOUL.md``. Using ``path.stem``
+    collapses a fleet into one key named ``SOUL``. Prefer the parent directory
+    when the file is a canonical soul name.
+    """
+    if path.stem.lower() in {"soul", "soul.md"} and path.parent.name not in {"", ".", "/"}:
+        return path.parent.name
+    return path.stem
+
+
 def _load_profiles(paths: list[str]) -> dict[str, str]:
     profiles: dict[str, str] = {}
     for p in paths:
         path = Path(p)
         if path.is_dir():
             files = sorted(path.glob("*.txt")) + sorted(path.glob("*.md"))
+            # Hermes layout: <dir>/<profile>/SOUL.md
+            nested = sorted(path.glob("*/SOUL.md")) + sorted(path.glob("*/soul.md"))
+            for f in nested:
+                profiles[_profile_key(f)] = f.read_text(encoding="utf-8", errors="replace")
+            if nested:
+                continue
             for f in files:
-                profiles[f.stem] = f.read_text(encoding="utf-8", errors="replace")
+                profiles[_profile_key(f)] = f.read_text(encoding="utf-8", errors="replace")
         elif path.is_file():
-            profiles[path.stem] = path.read_text(encoding="utf-8", errors="replace")
+            profiles[_profile_key(path)] = path.read_text(encoding="utf-8", errors="replace")
         else:
             print(f"skip (missing): {p}", file=sys.stderr)
     return profiles
